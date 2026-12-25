@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>درة المندي | Dora Elmandi — منيو تفاعلي</title>
+<meta name="description" content="مطعم درة المندي — أكلات سعودية ومصرية، مندي ومظبي وصواني ولائم. بني سويف، شارع البحر أمام قصر الثقافة. اطلب واتساب 01062502426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23A80F14'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%23F7E600'/%3E%3Ctext x='50' y='66' font-size='42' text-anchor='middle' fill='%237A0A0E' font-family='serif' font-weight='bold'%3E%D8%AF%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Almarai;src:url(assets/fonts/almarai-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Almarai;src:url(assets/fonts/almarai-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Almarai;src:url(assets/fonts/almarai-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Changa;src:url(assets/fonts/changa-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Changa;src:url(assets/fonts/changa-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Rakkas;src:url(assets/fonts/rakkas-400.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{
+  --red:#A80F14;--red2:#B31217;--dark:#2A0D08;--yellow:#F7E600;--gold:#FFD23F;
+  --cream:#FFF6E3;--brown:#3A1408;--ink:#2B0E06;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Almarai,system-ui,sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--yellow);color:var(--ink)}
+
+/* ---------- HERO / SOFRA ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#C1161C 0%,var(--red) 42%,#6E080D 78%,var(--dark) 100%)}
+.tilt{position:absolute;inset:0;perspective:1400px}
+.stage{position:absolute;top:0;left:0;width:3800px;height:2400px;transform-origin:0 0;will-change:transform;
+  background:
+    radial-gradient(circle at 50% 46%,rgba(255,90,60,.20),transparent 55%),
+    repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.055) 0 2px,transparent 2px 26px),
+    linear-gradient(180deg,#B31217,#A80F14 55%,#8E0C11);
+  transition:transform .95s cubic-bezier(.22,1.15,.36,1)}
+.stage::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(rgba(255,246,227,.55) 1.6px,transparent 2.2px),radial-gradient(rgba(255,210,63,.4) 1.2px,transparent 1.8px);
+  background-size:150px 170px,230px 210px;background-position:20px 40px,90px 120px}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(115% 100% at 50% 45%,transparent 55%,rgba(42,13,8,.55) 100%)}
+.sadu{position:absolute;left:0;width:100%;height:64px;pointer-events:none;opacity:.95;
+  background:
+   linear-gradient(180deg,#140604 0 6px,transparent 6px calc(100% - 6px),#140604 calc(100% - 6px)),
+   repeating-linear-gradient(45deg,#E8D9B0 0 8px,transparent 8px 16px),
+   repeating-linear-gradient(-45deg,#C98A2D 0 8px,transparent 8px 16px),
+   linear-gradient(180deg,#1C0805,#2A0D08);
+  background-size:100% 100%,44px 18px,44px 18px,100% 100%;
+  background-position:0 0,0 12px,28px 30px,0 0;background-repeat:no-repeat,repeat-x,repeat-x,no-repeat;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.row-label{position:absolute;transform:translate(-50%,-50%);font-family:Rakkas,serif;font-size:64px;color:rgba(255,210,63,.30);letter-spacing:2px;pointer-events:none;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+
+.dish{position:absolute;transform:translate(-50%,-50%);text-align:center;transition:filter .7s ease,opacity .7s ease;z-index:2}
+.dish .plate{display:block;position:relative;border-radius:50%;margin:0 auto;overflow:visible;
+  box-shadow:0 34px 55px rgba(20,4,2,.55),0 10px 18px rgba(20,4,2,.5);
+  transition:transform .45s cubic-bezier(.22,1.4,.36,1),filter .45s}
+.dish .plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.dish:hover .plate,.dish:focus-visible .plate{transform:translateY(-14px) scale(1.045);filter:brightness(1.09)}
+.dish .steam{position:absolute;inset:-16% 18% auto;height:55%;pointer-events:none;opacity:.55;filter:blur(14px);
+  background:radial-gradient(38% 60% at 35% 80%,rgba(255,255,255,.75),transparent 70%),radial-gradient(34% 55% at 62% 70%,rgba(255,255,255,.6),transparent 70%);
+  animation:steam 3.6s ease-in-out infinite alternate}
+@keyframes steam{from{transform:translateY(10px) scaleX(.94);opacity:.35}to{transform:translateY(-16px) scaleX(1.06);opacity:.65}}
+.dish .cap{margin-top:14px;font-family:Changa,sans-serif;font-weight:800;color:var(--gold);line-height:1.15;
+  text-shadow:0 3px 10px rgba(0,0,0,.65),0 1px 0 rgba(0,0,0,.8);pointer-events:none}
+.dish .cap small{display:block;color:#FFE9A8;font-weight:700}
+.dish .badge{position:absolute;top:2%;inset-inline-start:6%;background:var(--yellow);color:var(--ink);font-weight:800;
+  border-radius:999px;padding:.18em .65em;font-size:26px;box-shadow:0 6px 16px rgba(0,0,0,.4);display:none;z-index:3}
+.dish.in-cart .badge{display:block}
+.stage[data-mode="section"] .dish,.stage[data-mode="dish"] .dish{filter:brightness(.42) saturate(.75)}
+.stage[data-mode="section"] .dish.row-on,.stage[data-mode="dish"] .dish.selected{filter:none}
+.stage[data-mode="dish"] .dish:not(.selected){filter:brightness(.4) saturate(.7) blur(2px)}
+.stage[data-mode="dish"] .cap{opacity:0;transition:opacity .4s}
+.dish.pop{animation:pop .9s cubic-bezier(.22,1.3,.36,1) both}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.dish.pop .plate{animation:popPlate .9s cubic-bezier(.22,1.3,.36,1) both}
+@keyframes popPlate{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* top bar */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;
+  padding:16px 20px;gap:12px;pointer-events:none;background:linear-gradient(180deg,rgba(30,7,4,.55),transparent)}
+.topbar>*{pointer-events:auto}
+.logo{text-align:start;line-height:1}
+.logo .name{font-family:Rakkas,serif;font-size:clamp(34px,5vw,54px);color:var(--yellow);text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.logo .sub{white-space:nowrap;font-family:Changa,sans-serif;font-weight:700;color:var(--cream);font-size:clamp(12px,1.6vw,17px);letter-spacing:1px;margin-top:2px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.btn-full{background:var(--cream);color:#7A0A0E;font-weight:800;border-radius:8px;padding:12px 18px;font-size:16px;
+  box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.4s}
+.btn-full.show{opacity:1;transform:none;pointer-events:auto}
+.btn-cart{background:var(--yellow);color:var(--brown);font-weight:800;border-radius:8px;padding:12px 20px;font-size:17px;
+  box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .2s}
+.btn-cart:active{transform:scale(.96)}
+.btn-cart.bump{animation:bump .45s cubic-bezier(.22,1.6,.36,1)}
+@keyframes bump{40%{transform:scale(1.12) rotate(-1.5deg)}}
+.hint{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);z-index:25;background:rgba(30,7,4,.55);color:#FFE9A8;
+  padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700;backdrop-filter:blur(4px);transition:opacity .5s;white-space:nowrap}
+.hint.hide{opacity:0}
+
+/* section chips */
+.chips{position:absolute;bottom:0;left:0;right:0;z-index:30;display:flex;gap:8px;justify-content:flex-start;
+  padding:30px 16px 16px;background:linear-gradient(180deg,transparent,rgba(26,6,3,.78) 45%);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:900px){.chips{justify-content:center}}
+.chip{flex:0 0 auto;color:#fff;font-family:Changa,sans-serif;font-weight:700;font-size:17px;padding:9px 18px;border-radius:999px;
+  text-shadow:0 2px 8px rgba(0,0,0,.7);transition:.35s;background:rgba(30,7,4,.35);backdrop-filter:blur(3px)}
+.chip.on{background:var(--cream);color:#7A0A0E;font-size:19px;text-shadow:none;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+
+/* dish detail */
+.detail{position:absolute;z-index:28;top:0;bottom:0;right:0;width:min(430px,42vw);padding:110px 34px 110px;
+  display:flex;flex-direction:column;justify-content:center;pointer-events:none;opacity:0;transform:translateX(40px);
+  background:linear-gradient(-90deg,rgba(26,6,3,.88) 55%,rgba(26,6,3,.55) 82%,transparent);transition:.55s cubic-bezier(.22,1,.36,1)}
+.detail.show{opacity:1;transform:none;pointer-events:auto}
+.detail .sec{color:var(--gold);font-family:Changa,sans-serif;font-weight:700;font-size:16px;letter-spacing:1px}
+.detail h2{font-family:Rakkas,serif;font-weight:400;font-size:clamp(40px,4.6vw,62px);color:var(--yellow);line-height:1.15;margin:4px 0 6px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.detail p{color:#FFE9D2;font-size:17px;line-height:1.75;max-width:34ch}
+.detail .price{font-family:Changa,sans-serif;font-weight:800;color:#fff;font-size:clamp(52px,6vw,84px);line-height:1.05;margin:14px 0 4px}
+.detail .price small{font-size:.38em;color:#FFE9A8}
+.opts{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 20px}
+.opt{border:2px solid rgba(255,246,227,.55);color:#fff;border-radius:12px;padding:9px 16px;font-weight:800;font-size:16px;transition:.25s;background:rgba(0,0,0,.18)}
+.opt b{color:var(--yellow);margin-inline-start:8px}
+.opt.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.opt.on b{color:#C1161C}
+.btn-add{background:var(--yellow);color:var(--brown);font-family:Changa,sans-serif;font-weight:800;font-size:23px;
+  border-radius:12px;padding:16px 22px;width:100%;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .2s}
+.btn-add:active{transform:scale(.97)}
+.detail .ask{color:#FFE9A8;font-size:15px;margin-top:12px;line-height:1.7}
+.detail .ask a{color:var(--yellow);font-weight:800}
+.detail-close{position:absolute;top:96px;inset-inline-start:22px;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,246,227,.16);color:#fff;font-size:20px;line-height:1;backdrop-filter:blur(4px)}
+@media(max-width:820px){
+  .topbar{padding:12px 12px}.logo .name{font-size:30px}.logo .sub{display:none}
+  .btn-cart{padding:10px 13px;font-size:14.5px;white-space:nowrap}.btn-full{padding:10px 12px;font-size:14px;white-space:nowrap}
+  .top-actions{gap:7px}
+  .detail{top:auto;left:0;right:0;width:auto;padding:26px 22px 96px;transform:translateY(40px);
+    background:linear-gradient(0deg,rgba(26,6,3,.94) 62%,rgba(26,6,3,.6) 86%,transparent)}
+  .detail.show{transform:none}
+  .detail h2{font-size:38px}.detail p{font-size:15px;max-width:none}
+  .detail .price{font-size:52px;margin:8px 0 0}
+  .opts{margin:10px 0 14px}.btn-add{font-size:20px;padding:14px}
+  .detail-close{top:14px}
+  .hint{font-size:13px}
+}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,4,2,.6);backdrop-filter:blur(3px);z-index:50;opacity:0;pointer-events:none;transition:.35s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);z-index:60;background:linear-gradient(180deg,#3A0E06,#240905);
+  transform:translateX(-105%);transition:transform .5s cubic-bezier(.22,1.1,.36,1);display:flex;flex-direction:column;
+  box-shadow:20px 0 60px rgba(0,0,0,.5);border-inline-end:3px solid rgba(247,230,0,.25)}
+.drawer.show{transform:none}
+.drawer header{padding:20px 22px 12px;display:flex;align-items:center;justify-content:space-between}
+.drawer h3{font-family:Rakkas,serif;font-weight:400;font-size:34px;color:var(--yellow)}
+.drawer .x{width:40px;height:40px;border-radius:50%;background:rgba(255,246,227,.12);color:#fff;font-size:18px}
+.cart-items{flex:1;overflow-y:auto;padding:6px 22px}
+.cart-empty{text-align:center;color:#FFD9B0;padding:44px 10px;line-height:2;font-size:16px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(255,246,227,.18)}
+.ci img{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.ci .info{flex:1;min-width:0}
+.ci .nm{font-weight:800;color:#fff;font-size:16px}
+.ci .op{color:#FFD9B0;font-size:13px}
+.ci .pr{color:var(--yellow);font-weight:800;font-family:Changa,sans-serif}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;background:var(--cream);color:#7A0A0E;font-weight:800;font-size:17px;line-height:1}
+.qty span{min-width:20px;text-align:center;font-weight:800}
+.ci .del{color:#FF9B8A;font-size:13px;font-weight:700}
+.drawer footer{padding:16px 22px 22px;border-top:1px solid rgba(255,246,227,.15);background:rgba(0,0,0,.25)}
+.drawer label{display:block;font-size:13px;font-weight:700;color:#FFD9B0;margin:10px 0 5px}
+.drawer input,.drawer textarea{width:100%;background:rgba(255,246,227,.1);border:1.5px solid rgba(255,246,227,.3);border-radius:10px;
+  color:#fff;padding:11px 13px;font-family:inherit;font-size:15px;outline:none}
+.drawer input:focus,.drawer textarea:focus{border-color:var(--yellow)}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px;font-size:18px;font-weight:800}
+.total-row b{font-family:Changa,sans-serif;font-size:30px;color:var(--yellow)}
+.btn-wa{display:block;text-align:center;background:#22C15E;color:#06280F;font-family:Changa,sans-serif;font-weight:800;
+  font-size:21px;border-radius:12px;padding:15px;text-decoration:none;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.btn-wa.disabled{opacity:.45;pointer-events:none}
+.drawer .note{font-size:13px;color:#FFD9B0;text-align:center;margin-top:10px;line-height:1.7}
+.fly{position:fixed;z-index:80;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+
+/* below sections */
+.below{background:linear-gradient(180deg,#2A0D08,#1C0704 60%,#140503)}
+.band{height:54px;background:repeating-linear-gradient(45deg,#E8D9B0 0 8px,transparent 8px 16px),repeating-linear-gradient(-45deg,#C98A2D 0 8px,transparent 8px 16px),#1C0805;background-size:48px 18px,48px 18px,100% 100%;background-position:0 8px,24px 26px,0 0;background-repeat:repeat-x;opacity:.9}
+.wrap{max-width:1150px;margin:0 auto;padding:70px 22px}
+.wrap h2{font-family:Rakkas,serif;font-weight:400;font-size:clamp(36px,5vw,54px);color:var(--yellow);margin-bottom:14px}
+.wrap p.lead{font-size:18px;line-height:2;color:#FFE9D2;max-width:68ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.card{background:linear-gradient(160deg,rgba(255,246,227,.09),rgba(255,246,227,.03));border:1px solid rgba(255,210,63,.28);
+  border-radius:18px;padding:24px;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(247,230,0,.7)}
+.card .ic{font-size:34px;margin-bottom:10px}
+.card h3{font-family:Changa,sans-serif;font-size:22px;color:#fff;margin-bottom:8px}
+.card p{color:#FFD9B0;line-height:1.9;font-size:15.5px}
+.card a{color:var(--yellow);font-weight:800;text-decoration:none}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+footer.site{padding:36px 22px 46px;text-align:center;color:#FFD9B0;line-height:2.1;font-size:15px;border-top:1px solid rgba(255,210,63,.2)}
+footer.site a{color:var(--yellow);font-weight:800;text-decoration:none}
+.call-fab{position:fixed;bottom:78px;left:16px;z-index:40;background:var(--cream);color:#7A0A0E;font-weight:800;
+  border-radius:999px;padding:11px 18px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.45);font-size:15px}
+@media(max-width:820px){.call-fab{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero" aria-label="سفرة درة المندي التفاعلية">
+  <div class="tilt"><div class="stage" id="stage" data-mode="full"></div></div>
+
+  <div class="topbar">
+    <div class="logo">
+      <div class="name">درة المندي</div>
+      <div class="sub">DORA ELMANDI · أكلات سعودية ومصرية</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-full" id="btnFull" type="button">السفرة كاملة</button>
+      <button class="btn-cart" id="btnCart" type="button">طلبك فاضي</button>
+    </div>
+  </div>
+  <div class="hint" id="hint">دوس على أي طبق في السفرة 👆</div>
+
+  <aside class="detail" id="detail" aria-live="polite">
+    <button class="detail-close" id="detailClose" type="button" aria-label="إغلاق التفاصيل">✕</button>
+    <div class="sec" id="dSec"></div>
+    <h2 id="dName"></h2>
+    <p id="dDesc"></p>
+    <div class="price" id="dPrice"></div>
+    <div class="opts" id="dOpts"></div>
+    <button class="btn-add" id="dAdd" type="button">ضيفه للطلب</button>
+    <div class="ask" id="dAsk"></div>
+  </aside>
+
+  <nav class="chips" id="chips" aria-label="أقسام المنيو"></nav>
+</section>
+
+<a class="call-fab" href="tel:+201062502426">📞 اتصل بينا</a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="سلة الطلب">
+  <header><h3>طلبك</h3><button class="x" id="drawerClose" type="button" aria-label="إغلاق السلة">✕</button></header>
+  <div class="cart-items" id="cartItems"></div>
+  <footer>
+    <label for="cName">الاسم</label>
+    <input id="cName" type="text" placeholder="اسمك الكريم" autocomplete="name">
+    <label for="cAddr">العنوان</label>
+    <input id="cAddr" type="text" placeholder="الشارع / المنطقة / علامة مميزة" autocomplete="street-address">
+    <label for="cNotes">ملاحظات (اختياري)</label>
+    <textarea id="cNotes" rows="2" placeholder="أي طلب خاص؟"></textarea>
+    <div class="total-row"><span>الإجمالي</span><b id="cartTotal">0 جنيه</b></div>
+    <a class="btn-wa disabled" id="btnWa" href="#" target="_blank" rel="noopener">إتمام الطلب واتساب</a>
+    <div class="note">أو اتصل بينا: <a href="tel:+201062502426" style="color:var(--yellow);font-weight:800">01062502426</a> · <a href="tel:+201115295222" style="color:var(--yellow);font-weight:800">01115295222</a></div>
+  </footer>
+</aside>
+
+<main class="below">
+  <div class="band"></div>
+  <section class="wrap reveal">
+    <h2>يا هلا فيكم في درة المندي</h2>
+    <p class="lead">مطعم يجمع بين ألذ الأكلات السعودية والمصرية الأصلية — مندي ومظبي على الحجر الساخن، كبسة ومضغوط، مشويات وصواني ولائم تشكّلها على مزاجك، وعلى استعداد تام للولائم والذبائح.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🍗</div><h3>مندي ومظبي</h3><p>دجاج ولحم يتسوّى على الطريقة الأصلية، ويتقدّم مع أرز وسلطة وخبز.</p></div>
+      <div class="card"><div class="ic">🍽️</div><h3>صواني ولائم</h3><p>صواني من فرد لحد الجمعات الكبيرة، وتقدر تشكّل صينية مخصوص من اختيارك.</p></div>
+      <div class="card"><div class="ic">🐐</div><h3>ذبائح كاملة</h3><p>تيس مندي كامل شامل الأرز والسلطة والخبز، وخروف مفطح ومحمر حسب وزن الذبيحة.</p></div>
+      <div class="card"><div class="ic">🔥</div><h3>مشويات</h3><p>كباب وكفتة وريش ضاني وطرب وسجق، تتقدّم مع طحينة وخبز.</p></div>
+    </div>
+  </section>
+  <div class="band"></div>
+  <section class="wrap reveal">
+    <h2>فروعنا</h2>
+    <div class="cards">
+      <div class="card"><div class="ic">📍</div><h3>فرع بني سويف — مصر</h3><p>شارع البحر، أمام قصر الثقافة<br>للحجز والطلب: <a href="tel:+201062502426">01062502426</a> · <a href="tel:+201115295222">01115295222</a></p></div>
+      <div class="card"><div class="ic">📍</div><h3>فرع الرياض — السعودية</h3><p>طريق مكة، بجوار محطة الدريس</p></div>
+      <div class="card"><div class="ic">📍</div><h3>الفرع الرئيسي — القويعية</h3><p>شارع الملك سلمان، حي الربوة — السعودية</p></div>
+      <div class="card"><div class="ic">💬</div><h3>اطلب واتساب</h3><p>اختار أطباقك من السفرة فوق وابعت طلبك على <a href="https://wa.me/201062502426" target="_blank" rel="noopener">واتساب 01062502426</a></p></div>
+    </div>
+  </section>
+  <footer class="site">
+    درة المندي — Dora Elmandi · بني سويف، شارع البحر أمام قصر الثقافة<br>
+    <a href="https://www.facebook.com/Doraelmandi" target="_blank" rel="noopener">صفحتنا على فيسبوك</a><br>
+    تم التطوير بواسطة <a href="https://wa.me/201122766913" target="_blank" rel="noopener">eng abdulrahman tawfik</a>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const WA="201062502426";
+const SECTIONS=[
+ {id:"meat",label:"اللحوم",y:300},
+ {id:"chicken",label:"الدجاج",y:760},
+ {id:"trays",label:"الصواني والولائم",y:1240},
+ {id:"grills",label:"المشويات",y:1720},
+ {id:"kitchen",label:"المطبخ والحلويات",y:2120},
+];
+/* prices: confirmed only from MENU-DATA.md; null = ask */
+const D=[
+ // meat row y=310
+ {id:"lamb-mandi",sec:"meat",name:"نفر لحم مندي",img:"lamb-mandi",x:420,y:300,s:320,hot:1,desc:"لحم يتسوّى على طريقة المندي، يقدَّم مع أرز وصوص وسلطة وخبز.",opts:[["نفر",495]]},
+ {id:"lamb-madhbi",sec:"meat",name:"نفر لحم مظبي",img:"lamb-crop",x:1020,y:290,s:300,hot:1,desc:"لحم يتسوّى على الحجر الساخن، يقدَّم مع أرز وصوص وسلطة وخبز.",opts:[["نفر",515]]},
+ {id:"lamb-kabsa",sec:"meat",name:"نفر لحم ضاني كبسة",img:"rice-crop",x:1620,y:310,s:290,hot:1,desc:"لحم ضاني كبسة مع أرز وصوص وسلطة وخبز.",opts:[["نفر",485]]},
+ {id:"lamb-madghout",sec:"meat",name:"نفر لحم ضاني مضغوط",img:"lamb-crop",x:2220,y:290,s:290,hot:1,desc:"لحم ضاني مضغوط على بخار التوابل، مع أرز وصوص وسلطة وخبز.",opts:[["نفر",485]]},
+ {id:"lamb-burma",sec:"meat",name:"لحم بورمة ضاني",img:"lamb-chops-plate",x:2820,y:310,s:290,hot:1,desc:"مكعبات لحم ضاني بورمة بالتوابل، مع أرز وصوص وسلطة وخبز.",opts:[["نفر",485]]},
+ {id:"lamb-eighth",sec:"meat",name:"ثُمن خروف مظبي",img:"lamb-chops-board",x:3420,y:300,s:300,hot:1,desc:"ثُمن خروف مظبي على الحجر الساخن، يقدَّم مع أرز وصوص وسلطة وخبز.",opts:null},
+ // chicken row y=760
+ {id:"ch-mandi",sec:"chicken",name:"دجاج مندي",img:"chicken-mandi",x:520,y:760,s:370,hot:1,desc:"دجاج يتسوّى على طريقة المندي، يقدَّم مع أرز وسلطة من اختيارك وخبز.",opts:[["نصف فرخة",240],["فرخة كاملة",480]]},
+ {id:"ch-madhbi",sec:"chicken",name:"دجاج مظبي",img:"chicken-crop",x:1220,y:750,s:330,hot:1,desc:"دجاج يتسوّى على الحجر الساخن، يقدَّم مع أرز وسلطة وخبز.",opts:[["نصف فرخة",240],["فرخة كاملة",480]]},
+ {id:"ch-grill",sec:"chicken",name:"دجاج مشوي",img:"chicken-kabsa",x:1920,y:770,s:310,hot:1,desc:"دجاج مشوي على الفحم، يقدَّم مع أرز وسلطة وخبز.",opts:[["نصف فرخة",240]]},
+ {id:"ch-shawaya",sec:"chicken",name:"دجاج شواية",img:"chicken-shawaya",x:2620,y:750,s:310,hot:1,desc:"دجاج شواية متبّل، يقدَّم مع أرز وسلطة وخبز.",opts:[["نصف فرخة",240],["فرخة كاملة",480]]},
+ {id:"pigeon",sec:"chicken",name:"حمام محشي فريك",img:"mixed-platter",x:3320,y:770,s:290,hot:1,desc:"فرد حمام محشي فريك، يقدَّم مع خبز وطحينة.",opts:null},
+ // trays y=1280
+ {id:"tray3",sec:"trays",name:"صينية 3 أفراد",img:"kofta-crop",x:650,y:1240,s:410,hot:1,desc:"صينية جمعات من تشكيلة درة المندي — فراخ ولحم ومشويات وأرز وسلطات. وتقدر تشكّل صينية مخصوص من اختيارك.",opts:[["صينية 3 أفراد",940]]},
+ {id:"tray-feast",sec:"trays",name:"صينية الولائم",img:"feast-tray",x:1900,y:1240,s:650,hot:1,desc:"الصينية المركزية الكبيرة للجمعات والولائم: فراخ ولحم مندي وكفتة وممبار ومحاشي وطواجن وأرز وسلطات.",opts:[["4 أفراد",1260],["5 أفراد",2050]]},
+ {id:"goat-full",sec:"trays",name:"تيس مندي كامل",img:"lamb-mandi",x:3150,y:1240,s:410,hot:1,desc:"تيس مندي كامل شامل الأرز والسلطة والخبز — للولائم والذبائح، وعلى استعداد تام للمناسبات.",opts:[["تيس كامل",8600]]},
+ // grills y=1780 (prices by weight — ask)
+ {id:"gr-mixed",sec:"grills",name:"كباب مشكل",img:"mixed-platter",x:420,y:1720,s:300,hot:1,desc:"مشكل مشويات يقدَّم مع طحينة وخبز. الأسعار بالوزن (كيلو / نصف / ثلث / ربع).",opts:null},
+ {id:"gr-kofta",sec:"grills",name:"كفتة",img:"kofta-skewers",x:1020,y:1710,s:300,hot:1,desc:"كفتة على الفحم تقدَّم مع طحينة وخبز. الأسعار بالوزن.",opts:null},
+ {id:"gr-ribs",sec:"grills",name:"ريش ضاني",img:"lamb-chops-board",x:1620,y:1730,s:290,hot:1,desc:"ريش ضاني مشوية تقدَّم مع طحينة وخبز. الأسعار بالوزن.",opts:null},
+ {id:"gr-kebab",sec:"grills",name:"كباب ضاني",img:"lamb-chops-plate",x:2220,y:1710,s:290,hot:1,desc:"كباب ضاني على الفحم يقدَّم مع طحينة وخبز. الأسعار بالوزن.",opts:null},
+ {id:"gr-tarb",sec:"grills",name:"طرب",img:"mombar-crop",x:2820,y:1730,s:290,hot:1,desc:"طرب مشوي يقدَّم مع طحينة وخبز. الأسعار بالوزن.",opts:null},
+ {id:"gr-sausage",sec:"grills",name:"سجق",img:"kofta-crop",x:3420,y:1720,s:280,hot:1,desc:"سجق مشوي يقدَّم مع طحينة وخبز. الأسعار بالوزن.",opts:null},
+ // kitchen & sweets y=2140
+ {id:"salad",sec:"kitchen",name:"سلطات الدرة",img:"salad",x:420,y:2120,s:270,desc:"سلطة خضراء وطحينة وصوص سحاوي وسلطة زبادي وسلطة تركي — واحدة سلطة من اختيارك مع أطباقك.",opts:null},
+ {id:"fattoush",sec:"kitchen",name:"سلطة فتوش",img:"fattoush",x:1020,y:2110,s:260,desc:"سلطة طازجة من مطبخ درة المندي.",opts:null},
+ {id:"rice",sec:"kitchen",name:"أرز الدرة",img:"rice-crop",x:1620,y:2130,s:280,hot:1,desc:"أرز مندي وأرز مضغوط وأرز كبسة، وطواجن بامية وملوخية وخضار مشكل من قسم المطبخ.",opts:null},
+ {id:"kunafa",sec:"kitchen",name:"كنافة الدرة",img:"kunafa",x:2220,y:2120,s:280,desc:"كنافة قشطة ونوتيلا وحلا الدرة من قسم الحلويات.",opts:null},
+ {id:"roz",sec:"kitchen",name:"رز بلبن",img:"kunafa",x:2820,y:2110,s:260,desc:"رز بلبن سادة أو لوتس أو أوريو.",opts:null},
+ {id:"water",sec:"kitchen",name:"مياه ومشروبات",img:"salad",x:3420,y:2130,s:250,desc:"مياه وكانز ولبن رايب وحمضيات وشاي كرك ودلة قهوة عربي مع تمر.",opts:null},
+];
+const stage=document.getElementById('stage'),hero=document.getElementById('hero');
+const SW=3800,SH=2400;
+SECTIONS.forEach((s,i)=>{
+  if(i>0){const b=document.createElement('div');b.className='sadu';b.style.top=((SECTIONS[i-1].y+s.y)/2-32)+'px';stage.appendChild(b);}
+});
+const dishEls={};
+D.forEach((d,i)=>{
+  const el=document.createElement('button');el.type='button';el.className='dish pop';el.dataset.id=d.id;el.dataset.sec=d.sec;
+  el.style.left=d.x+'px';el.style.top=d.y+'px';el.style.zIndex=20-SECTIONS.findIndex(x=>x.id===d.sec);el.style.animationDelay=(0.15+i*0.05)+'s';
+  const capSize=Math.max(27,Math.round(d.s*0.10));
+  el.innerHTML=`<span class="badge">✓ في طلبك</span>
+    <span class="plate" style="width:${Math.round(d.s*0.92)}px;height:${Math.round(d.s*0.92)}px">${d.hot?'<span class="steam"></span>':''}<img src="assets/img/${d.img}.webp" alt="${d.name}" loading="${i<8?'eager':'lazy'}"></span>
+    <span class="cap" style="font-size:${capSize}px">${d.name}${d.opts?`<small>يبدأ من ${Math.min(...d.opts.map(o=>o[1])).toLocaleString('en-US')} جنيه</small>`:'<small>السعر بالاتصال</small>'}</span>`;
+  el.addEventListener('click',()=>selectDish(d));
+  stage.appendChild(el);dishEls[d.id]=el;
+});
+
+/* camera */
+let mode='full',curSec=null,curDish=null,par={x:0,y:0},cam={tx:0,ty:0,s:1};
+function heroSize(){return{w:hero.clientWidth,h:hero.clientHeight}}
+function applyCam(){
+  stage.style.transform=`translate(${cam.tx+par.x}px,${cam.ty+par.y}px) scale(${cam.s})`;
+}
+function flyTo(cx,cy,s,targetX,targetY){
+  const{w,h}=heroSize();
+  cam={s,tx:(targetX??w/2)-cx*s,ty:(targetY??h/2)-cy*s};applyCam();
+}
+function goFull(){
+  mode='full';curSec=null;curDish=null;stage.dataset.mode='full';
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  document.querySelectorAll('.dish').forEach(e=>e.classList.remove('row-on','selected'));
+  hideDetail();document.getElementById('btnFull').classList.remove('show');
+  const{w,h}=heroSize();const s=w<820?w/1280:Math.min(w/SW,h/SH)*1.20;
+  flyTo(SW/2,SH/2,s);
+}
+function goSection(sec){
+  mode='section';curSec=sec;curDish=null;stage.dataset.mode='section';
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.sec===sec.id));
+  document.querySelectorAll('.dish').forEach(e=>e.classList.toggle('row-on',e.dataset.sec===sec.id));
+  document.querySelectorAll('.dish').forEach(e=>e.classList.remove('selected'));
+  hideDetail();document.getElementById('btnFull').classList.add('show');
+  document.getElementById('hint').classList.add('hide');
+  const{w,h}=heroSize();const mobile=w<820;
+  const s=mobile? w/1350 : Math.min(w/2650,h/860);
+  flyTo(SW/2,sec.y,s,w/2,mobile?h*0.44:h/2);
+}
+const chipsEl=document.getElementById('chips');
+SECTIONS.forEach(sec=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.sec=sec.id;b.textContent=sec.label;
+  b.addEventListener('click',()=>goSection(sec));chipsEl.appendChild(b);
+});
+document.getElementById('btnFull').addEventListener('click',goFull);
+
+/* detail */
+const detail=document.getElementById('detail');
+let selOpt=0,shownPrice=0,priceAnim=null;
+function countPrice(to){
+  cancelAnimationFrame(priceAnim);const from=shownPrice,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/520),e=1-Math.pow(1-p,3);shownPrice=Math.round(from+(to-from)*e);
+    document.getElementById('dPrice').innerHTML=shownPrice.toLocaleString('en-US')+' <small>جنيه</small>';
+    if(p<1)priceAnim=requestAnimationFrame(step)};
+  priceAnim=requestAnimationFrame(step);
+}
+function selectDish(d){
+  mode='dish';curDish=d;selOpt=0;stage.dataset.mode='dish';
+  document.querySelectorAll('.dish').forEach(e=>e.classList.toggle('selected',e.dataset.id===d.id));
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.sec===d.sec));
+  document.getElementById('btnFull').classList.add('show');
+  document.getElementById('hint').classList.add('hide');
+  const{w,h}=heroSize();const mobile=w<820;
+  if(mobile){const s=(w*0.94)/d.s;flyTo(d.x,d.y,s,w/2,h*0.30);}
+  else{const s=Math.min((h*0.72)/d.s,(w*0.46)/d.s);flyTo(d.x,d.y,s,w*0.35,h*0.52);}
+  document.getElementById('dSec').textContent=SECTIONS.find(s=>s.id===d.sec).label;
+  document.getElementById('dName').textContent=d.name;
+  document.getElementById('dDesc').textContent=d.desc;
+  const optsEl=document.getElementById('dOpts'),addBtn=document.getElementById('dAdd'),ask=document.getElementById('dAsk');
+  optsEl.innerHTML='';
+  if(d.opts){
+    d.opts.forEach((o,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='opt'+(i===0?' on':'');
+      b.innerHTML=`${o[0]}<b>${o[1].toLocaleString('en-US')} ج</b>`;
+      b.addEventListener('click',()=>{selOpt=i;optsEl.querySelectorAll('.opt').forEach((x,j)=>x.classList.toggle('on',j===i));countPrice(o[1]);});
+      optsEl.appendChild(b);
+    });
+    addBtn.style.display='';ask.innerHTML='';
+    countPrice(d.opts[0][1]);
+  }else{
+    document.getElementById('dPrice').innerHTML='<small>السعر بالاتصال / واتساب</small>';shownPrice=0;
+    addBtn.style.display='none';
+    ask.innerHTML=`كلمنا نجهزهولك ونقولك السعر على طول: <a href="tel:+201062502426">01062502426</a> أو <a href="https://wa.me/${WA}?text=${encodeURIComponent('عايز أعرف سعر '+d.name)}" target="_blank" rel="noopener">واتساب</a>`;
+  }
+  detail.classList.add('show');
+}
+function hideDetail(){detail.classList.remove('show')}
+document.getElementById('detailClose').addEventListener('click',()=>{
+  if(curDish){const sec=SECTIONS.find(s=>s.id===curDish.sec);goSection(sec);}else goFull();
+});
+
+/* cart */
+const cart=new Map(); // key id|opt -> {d,opt,qty}
+const btnCart=document.getElementById('btnCart');
+function cartTotals(){let n=0,t=0;cart.forEach(i=>{n+=i.qty;t+=i.qty*i.d.opts[i.opt][1]});return{n,t}}
+function renderCart(){
+  const{n,t}=cartTotals();
+  btnCart.textContent=n?`طلبك ${n} · ${t.toLocaleString('en-US')} جنيه`:'طلبك فاضي';
+  document.querySelectorAll('.dish').forEach(e=>{
+    e.classList.toggle('in-cart',[...cart.values()].some(i=>i.d.id===e.dataset.id));
+  });
+  const box=document.getElementById('cartItems');
+  if(!n){box.innerHTML='<div class="cart-empty">طلبك لسه فاضي 🍽️<br>دوس على أي طبق في السفرة وضيفه لطلبك</div>';}
+  else{
+    box.innerHTML='';
+    cart.forEach((i,key)=>{
+      const row=document.createElement('div');row.className='ci';
+      row.innerHTML=`<img src="assets/img/${i.d.img}.webp" alt="">
+        <div class="info"><div class="nm">${i.d.name}</div><div class="op">${i.d.opts[i.opt][0]}</div>
+        <div class="pr">${(i.qty*i.d.opts[i.opt][1]).toLocaleString('en-US')} جنيه</div>
+        <button class="del" type="button">حذف</button></div>
+        <div class="qty"><button type="button" data-a="+" aria-label="زيادة">+</button><span>${i.qty}</span><button type="button" data-a="-" aria-label="نقصان">−</button></div>`;
+      row.querySelector('[data-a="+"]').onclick=()=>{i.qty++;renderCart()};
+      row.querySelector('[data-a="-"]').onclick=()=>{i.qty--;if(i.qty<1)cart.delete(key);renderCart()};
+      row.querySelector('.del').onclick=()=>{cart.delete(key);renderCart()};
+      box.appendChild(row);
+    });
+  }
+  document.getElementById('cartTotal').textContent=t.toLocaleString('en-US')+' جنيه';
+  updateWa();
+}
+function updateWa(){
+  const{n,t}=cartTotals();const btn=document.getElementById('btnWa');
+  btn.classList.toggle('disabled',!n);
+  if(!n){btn.href='#';return;}
+  const name=document.getElementById('cName').value.trim(),addr=document.getElementById('cAddr').value.trim(),notes=document.getElementById('cNotes').value.trim();
+  let msg='السلام عليكم، عايز أطلب من درة المندي:\n';
+  cart.forEach(i=>{msg+=`• ${i.d.name} (${i.d.opts[i.opt][0]}) × ${i.qty} = ${(i.qty*i.d.opts[i.opt][1]).toLocaleString('en-US')} جنيه\n`;});
+  msg+=`الإجمالي: ${t.toLocaleString('en-US')} جنيه`;
+  if(name)msg+=`\nالاسم: ${name}`;if(addr)msg+=`\nالعنوان: ${addr}`;if(notes)msg+=`\nملاحظات: ${notes}`;
+  btn.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+['cName','cAddr','cNotes'].forEach(id=>document.getElementById(id).addEventListener('input',updateWa));
+document.getElementById('dAdd').addEventListener('click',()=>{
+  if(!curDish||!curDish.opts)return;
+  const key=curDish.id+'|'+selOpt;
+  if(cart.has(key))cart.get(key).qty++;else cart.set(key,{d:curDish,opt:selOpt,qty:1});
+  renderCart();btnCart.classList.remove('bump');void btnCart.offsetWidth;btnCart.classList.add('bump');
+  flyToCart(curDish);
+});
+function flyToCart(d){
+  const el=dishEls[d.id].querySelector('.plate'),r=el.getBoundingClientRect(),c=btnCart.getBoundingClientRect();
+  const img=document.createElement('img');img.src=`assets/img/${d.img}.webp`;img.className='fly';
+  const size=Math.min(r.width,190);
+  img.style.cssText=`left:${r.left+r.width/2-size/2}px;top:${r.top+r.height/2-size/2}px;width:${size}px;height:${size}px`;
+  document.body.appendChild(img);
+  img.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+    {transform:`translate(${c.left+c.width/2-(r.left+r.width/2)}px,${c.top+c.height/2-(r.top+r.height/2)}px) scale(.08) rotate(24deg)`,opacity:.7}
+  ],{duration:780,easing:'cubic-bezier(.3,.7,.3,1)'}).onfinish=()=>img.remove();
+}
+const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+function openCart(o){drawer.classList.toggle('show',o);scrim.classList.toggle('show',o)}
+btnCart.addEventListener('click',()=>openCart(true));
+document.getElementById('drawerClose').addEventListener('click',()=>openCart(false));
+scrim.addEventListener('click',()=>openCart(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);if(mode==='dish')document.getElementById('detailClose').click();else if(mode==='section')goFull();}});
+
+/* parallax + intro unroll */
+hero.addEventListener('pointermove',e=>{
+  if(mode!=='full')return;
+  par.x=(e.clientX/hero.clientWidth-.5)*-22;par.y=(e.clientY/hero.clientHeight-.5)*-14;applyCam();
+});
+hero.addEventListener('pointerleave',()=>{par={x:0,y:0};applyCam()});
+function layout(){ if(mode==='full')goFull(); else if(mode==='section'&&curSec)goSection(curSec); else if(curDish)selectDish(curDish); }
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layout,160)});
+/* intro: carpet unrolls */
+stage.style.transition='none';
+const{w,h}=heroSize();
+cam={s:Math.max(w/SW,h/SH)*0.55,tx:w/2-SW/2*Math.max(w/SW,h/SH)*0.55,ty:h*0.9};applyCam();
+stage.style.filter='brightness(.55)';
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  stage.style.transition='transform 1.5s cubic-bezier(.22,1.05,.36,1),filter 1.5s ease';
+  stage.style.filter='brightness(1)';goFull();
+  setTimeout(()=>{stage.style.transition='';},1600);
+}));
+renderCart();
+
+/* reveal below */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
