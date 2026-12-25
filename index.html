@@ -494,6 +494,8 @@ function playIntro(){
   Object.keys(vel).forEach(k=>vel[k]=0);
   roll.classList.remove("gone"); roll.style.display="block";
   D.forEach(d=>{ d.el.style.opacity="0"; });
+  /* failsafe: dishes must never stay hidden if rAF/timers stall on a slow device */
+  setTimeout(()=>{ D.forEach(d=>{ if(d.el.style.opacity==="0") d.el.style.opacity=""; }); },2400);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     roll.classList.add("gone");
     mode="open"; aim(); paint();
@@ -508,7 +510,7 @@ function playIntro(){
           {transform:"translate(-50%,-50%) translateY(0) scale(1)",opacity:1}
         ],{duration:640,easing:"cubic-bezier(.3,.6,.4,1)"});
         if(j<14) setTimeout(()=>rice(d,8),430);
-      },420+j*16);
+      },300+j*13);
     });
     setTimeout(()=>{ roll.style.display="none"; D.forEach(d=>d.el.style.opacity=""); stiff=60; wake(); if(mode==="open"||mode==="full"){Object.assign(cam,tgt);Object.keys(vel).forEach(k=>vel[k]=0);} },2600);
   }));
