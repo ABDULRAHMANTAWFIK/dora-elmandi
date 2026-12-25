@@ -6,7 +6,7 @@
 <title>درة المندي | Dora Elmandi — منيو تفاعلي</title>
 <meta name="description" content="مطعم درة المندي — أكلات سعودية ومصرية، مندي ومظبي وصواني ولائم. بني سويف، شارع البحر أمام قصر الثقافة. اطلب واتساب 01062502426">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23521A1E'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%23DDB865'/%3E%3Ctext x='50' y='66' font-size='42' text-anchor='middle' fill='%232B0D0F' font-family='serif' font-weight='bold'%3E%D8%AF%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/img/sm/feast-tray.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/sm/chicken-mandi.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/rakkas-400.woff2" crossorigin>
 <style>
 @font-face{font-family:Almarai;src:url(assets/fonts/almarai-400.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -29,7 +29,7 @@ img{display:block}
 .hero{position:relative;height:100svh;min-height:540px;overflow:hidden;
   background:radial-gradient(130% 100% at 50% 42%,#2a0d10 0%,var(--bg) 70%)}
 .stage{position:absolute;inset:0;perspective:1500px;overflow:hidden;touch-action:pan-y}
-.world{position:absolute;left:0;top:0;width:1680px;height:1050px;transform-origin:0 0;will-change:transform}
+.world{position:absolute;left:0;top:0;width:1680px;height:2420px;transform-origin:0 0;will-change:transform}
 .carpet{position:absolute;inset:0;border-radius:6px;
   background:radial-gradient(90% 80% at 50% 46%,var(--carpet-hi) 0%,var(--carpet) 55%,var(--carpet-lo) 100%);
   box-shadow:0 60px 120px rgba(0,0,0,.75),inset 0 0 140px rgba(0,0,0,.45)}
@@ -59,12 +59,12 @@ img{display:block}
   box-shadow:0 18px 34px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,238,183,.14);
   transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
 .dish:hover .ph img{transform:scale(1.045)}
-.dish .lb{margin-top:8px;font-family:Rakkas,serif;color:var(--gold);line-height:1.15;
+.dish .lb{margin-top:6px;font-family:Rakkas,serif;color:var(--gold);line-height:1.15;
   text-shadow:0 2px 8px rgba(0,0,0,.8);white-space:nowrap}
 .dish .lb b{color:var(--gold-hi);font-family:Changa,sans-serif;font-weight:800}
-.dish.big .lb{font-size:30px}.dish.big .lb b{font-size:26px}
-.dish.tray .lb{font-size:38px}.dish.tray .lb b{font-size:32px}
-.dish.small .lb{font-size:19px;margin-top:5px}.dish.small .lb b{font-size:16px}
+.dish.big .lb{font-size:21px}.dish.big .lb b{font-size:19px}
+.dish.tray .lb{font-size:22px}.dish.tray .lb b{font-size:20px}
+.dish.small .lb{font-size:17px;margin-top:4px}.dish.small .lb b{font-size:14px}
 .dish.dim{opacity:.32;filter:saturate(.55) brightness(.75)}
 .dish.sel .ph img{box-shadow:0 26px 50px rgba(0,0,0,.65),0 0 0 3px rgba(221,184,101,.35)}
 .dish.hot .ph::after{content:"";position:absolute;left:22%;right:22%;top:-16%;height:46%;
@@ -188,10 +188,7 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none}
   <div class="stage" id="stage">
     <div class="world" id="world">
       <div class="carpet"></div>
-      <div class="band band-wide" style="top:0"></div>
-      <div class="band band-thin" style="top:238px"></div>
-      <div class="band band-thin" style="top:816px"></div>
-      <div class="band band-wide" style="bottom:0"></div>
+      <div id="bands"></div>
       <div id="dishes"></div>
     </div>
     <div class="roll" id="roll"></div>
@@ -263,58 +260,127 @@ const WA="201062502426";
 const $=s=>document.querySelector(s);
 const fmt=n=>n.toLocaleString("en-US");
 const CATS=[
-  {id:"meat",   name:"اللحوم",          y:400, s:1},
-  {id:"chicken",name:"الدجاج والمشويات",y:680, s:1},
-  {id:"tray",   name:"الصواني والولائم",y:540, s:.92},
-  {id:"kitchen",name:"المطبخ",          y:150, s:1.06},
-  {id:"salad",  name:"السلطات",         y:150, s:1.25, x:1180},
-  {id:"sweet",  name:"الحلا والمشروبات",y:905, s:1.06},
+  {id:"chicken",name:"الدجاج"},
+  {id:"meat",name:"اللحوم"},
+  {id:"grills",name:"المشويات"},
+  {id:"trays",name:"الصواني"},
+  {id:"slaughter",name:"الذبائح"},
+  {id:"kitchen",name:"المطبخ"},
+  {id:"meals",name:"الوجبات"},
+  {id:"salads",name:"السلطات"},
+  {id:"sweets",name:"الحلويات"},
+  {id:"drinks",name:"المشروبات"},
 ];
-const D=[
- {n:"ملوخية",c:"kitchen",img:"salad",x:130,y:150,r:59,v:[["ملوخية",null]]},
- {n:"بامية",c:"kitchen",img:"fattoush",x:272,y:150,r:59,v:[["بامية",null]]},
- {n:"خضار مشكل",c:"kitchen",img:"mixed-platter",x:414,y:150,r:59,v:[["خضار مشكل",null]]},
- {n:"ورق عنب",c:"kitchen",img:"mombar-crop",x:556,y:150,r:59,v:[["طبق ورق عنب",null]]},
- {n:"محاشي مشكل",c:"kitchen",img:"rice-crop",x:698,y:150,r:59,v:[["طبق محاشي مشكل",null]]},
- {n:"ممبار",c:"kitchen",img:"kofta-crop",x:840,y:150,r:59,v:[["طلب ممبار",null]]},
- {n:"شوربة يمني",c:"kitchen",img:"chicken-crop",x:982,y:150,r:59,v:[["شوربة يمني",null]]},
- {n:"سلطة خضراء",c:"salad",img:"salad",x:1124,y:150,r:59,v:[["سلطة خضراء",null]]},
- {n:"طحينة",c:"salad",img:"fattoush",x:1266,y:150,r:59,v:[["سلطة طحينة",null]]},
- {n:"صوص سحاوي",c:"salad",img:"mombar-crop",x:1408,y:150,r:59,v:[["صوص سحاوي",null]]},
- {n:"سلطة زبادي",c:"salad",img:"roz",x:1550,y:150,r:59,v:[["سلطة زبادي",null]]},
- {n:"لحم مندي",c:"meat",img:"lamb-mandi",x:1430,y:400,r:120,hot:1,v:[["نفر لحم مندي",495],["تيس مندي كامل",8600]]},
- {n:"لحم مظبي",c:"meat",img:"lamb-crop",x:1120,y:400,r:120,hot:1,v:[["نفر لحم مظبي",515]]},
- {n:"كبسة ضاني",c:"meat",img:"chicken-kabsa",x:560,y:400,r:120,hot:1,v:[["نفر كبسة ضاني",485],["لحم بورمة ضاني",485]]},
- {n:"مضغوط ضاني",c:"meat",img:"mixed-platter",x:250,y:400,r:120,hot:1,v:[["نفر مضغوط ضاني",485]]},
- {n:"صينية الولائم",c:"tray",img:"feast-tray",x:840,y:540,r:208,hot:1,tray:1,
-  v:[["3 أفراد",940],["4 أفراد",1260],["5 أفراد",2050]]},
- {n:"طحينة",c:"tray",img:"fattoush",x:840,y:800,r:35,v:[["طحينة",null]]},
- {n:"دجاج مندي",c:"chicken",img:"chicken-mandi",x:1430,y:680,r:120,hot:1,v:[["نصف فرخة",240],["فرخة كاملة",480]]},
- {n:"دجاج مظبي",c:"chicken",img:"grilled-chicken",x:1120,y:680,r:120,hot:1,v:[["نصف فرخة",240],["فرخة كاملة",480]]},
- {n:"دجاج مشوي",c:"chicken",img:"chicken-shawaya",x:560,y:680,r:120,hot:1,v:[["نصف فرخة",240],["فرخة كاملة",480]]},
- {n:"مشويات مشكلة",c:"chicken",img:"kofta-skewers",x:250,y:680,r:120,hot:1,
-  v:[["كباب مشكل",null],["ريش ضاني",null],["كفتة",null],["طرب وسجق",null]]},
- {n:"كنافة الدرة",c:"sweet",img:"kunafa",x:1550,y:905,r:59,v:[["كنافة قشطة",null],["كنافة نوتيلا",null]]},
- {n:"رز بلبن",c:"sweet",img:"roz",x:1408,y:905,r:59,v:[["سادة",40],["لوتس",50],["أوريو",50]]},
- {n:"حلا الدرة",c:"sweet",img:"kunafa",x:1266,y:905,r:59,v:[["حلا الدرة",null]]},
- {n:"قشطوطة",c:"sweet",img:"roz",x:1124,y:905,r:59,v:[["قشطة",null],["نوتيلا",null]]},
- {n:"جيلي لوتس",c:"sweet",img:"kunafa",x:982,y:905,r:59,v:[["جيلي أوريو",null],["جيلي لوتس",null]]},
- {n:"مياه",c:"sweet",img:"salad",x:840,y:905,r:59,v:[["مياه",10]]},
- {n:"كانز",c:"sweet",img:"fattoush",x:698,y:905,r:59,v:[["كانز",null]]},
- {n:"لبن رايب",c:"sweet",img:"roz",x:556,y:905,r:59,v:[["لبن رايب",null]]},
- {n:"حمضيات",c:"sweet",img:"salad",x:414,y:905,r:59,v:[["حمضيات",null]]},
- {n:"شاي كرك",c:"sweet",img:"kunafa",x:272,y:905,r:59,v:[["شاي",null],["شاي كرك",null]]},
- {n:"قهوة عربي",c:"sweet",img:"mombar-crop",x:130,y:905,r:59,v:[["دلة قهوة عربي مع تمر",null]]},
+const ROWY=i=>185+i*232;
+CATS.forEach((c,i)=>c.y=ROWY(i));
+const N=null;
+const RAW=[
+["chicken","دجاج مندي","chicken-mandi",[["نصف فرخة",240],["فرخة كاملة",480]],1],
+["chicken","دجاج مشوي","chicken-mashwi",[["نصف فرخة",240],["فرخة كاملة",N]],1],
+["chicken","كبسة ومضغوط","chicken-kabsa",[["دجاج كبسة",N],["دجاج مضغوط",N]],1],
+["chicken","دجاج شواية","chicken-shawaya",[["نصف فرخة",240],["فرخة كاملة",480]],1],
+["chicken","دجاج مظبي","chicken-madhbi",[["نصف فرخة",240],["فرخة كاملة",480]],1],
+["chicken","حمام محشي فريك","hamam",[["فرد حمام",210]],1],
+["meat","لحم مندي","lamb-mandi",[["نفر لحم مندي",495],["ثُمن تيس",N],["ربع تيس",2100],["نصف تيس",4250],["تيس كامل",8600]],1],
+["meat","لحم مظبي","lamb-madhbi",[["نفر لحم مظبي",515],["ثُمن خروف مظبي",1235]],1],
+["meat","كبسة ضاني","lamb-kabsa",[["نفر كبسة ضاني",485]],1],
+["meat","مضغوط ضاني","lamb-madghout",[["نفر مضغوط ضاني",485]],1],
+["meat","لحم بقري","beef-kabsa",[["نفر بقري كبسة",485],["نفر بقري مضغوط",485]],1],
+["meat","بورمة ضاني","lamb-burma",[["لحم بورمة ضاني",485]],1],
+["grills","كباب مشكل","mixed-grill",[["كيلو",N],["نصف كيلو",N],["ثلث كيلو",N]],1],
+["grills","ريش ضاني","ribs",[["كيلو",N],["نصف كيلو",N],["ثلث كيلو",N]],1],
+["grills","كفتة","kofta",[["كيلو",N],["نصف كيلو",N],["ربع كيلو",N]],1],
+["grills","كباب ضاني","lamb-kebab",[["كيلو",N],["نصف كيلو",N],["ثلث كيلو",N]],1],
+["grills","سجق","sausage",[["ربع كيلو",N]],1],
+["grills","طرب","tarb",[["كيلو",N],["ربع كيلو",N]],1],
+["grills","ممبار وورق عنب","grill-mombar-grape",[["طلب ممبار وورق عنب",N]],1],
+["trays","صينية فرد","tray-1",[["صينية فرد",490]],1],
+["trays","صينية 2 فرد","tray-2",[["صينية 2 فرد",740]],1],
+["trays","صينية 3 أفراد","tray-3",[["صينية 3 أفراد",940]],1],
+["trays","صينية 4 أفراد","tray-4",[["صينية 4 أفراد",1260]],1],
+["trays","صينية 5 أفراد","tray-5",[["صينية 5 أفراد",2050]],1],
+["trays","صينية 6 أفراد","tray-6",[["صينية 6 أفراد",N]],1],
+["trays","صينية 7 أفراد","tray-7",[["صينية 7 أفراد",N]],1],
+["trays","صينية 8 أفراد","tray-8",[["صينية 8 أفراد",N]],1],
+["trays","صينية 9 أفراد","tray-9",[["صينية 9 أفراد",N]],1],
+["trays","صينية 10 أفراد","tray-10",[["صينية 10 أفراد",N]],1],
+["slaughter","تيس مندي كامل","goat-mandi",[["تيس مندي كامل",8600]],1],
+["slaughter","خروف مفطح","lamb-mufattah",[["حسب وزن الذبيحة",N]],1],
+["slaughter","خروف محمر","lamb-muhammar",[["حسب وزن الذبيحة",N]],1],
+["slaughter","خروف مظبي","lamb-madhbi-whole",[["حسب وزن الذبيحة",N]],1],
+["kitchen","شوربة يمني","yemeni-soup",[["شوربة يمني",25]]],
+["kitchen","أرز مندي","rice-mandi",[["أرز مندي",65]]],
+["kitchen","أرز مضغوط","rice-madghout",[["أرز مضغوط",65]]],
+["kitchen","أرز كبسة","rice-kabsa",[["أرز كبسة",65]]],
+["kitchen","أرز بخاري","rice-bukhari",[["أرز بخاري",65]]],
+["kitchen","بامية","okra",[["بامية",40]]],
+["kitchen","ملوخية","molokhia",[["ملوخية",40]]],
+["kitchen","خضار مشكل","mixed-veg",[["خضار مشكل",40]]],
+["kitchen","ورق عنب","grape-leaves",[["طبق ورق عنب",60]]],
+["kitchen","محاشي مشكل","mahshi",[["طبق محاشي مشكل",60]]],
+["kitchen","ممبار","mombar",[["طلب ممبار",120]]],
+["kitchen","ممبار وورق عنب","mombar-grape",[["ممبار وورق عنب",180]]],
+["meals","نصف مندي وطرب","meal-mandi-tarb",[["وجبة نصف فرخة مندي وطرب",N]],1],
+["meals","نصف شواية وطرب","meal-shawaya-tarb",[["وجبة نصف فرخة شواية وطرب",N]],1],
+["meals","فرخة وكفتة وممبار","meal-chicken-kofta-mombar",[["وجبة فرخة مندي وكفتة وممبار ومحشي",N]],1],
+["meals","كبسة وكفتة","meal-kabsa-kofta",[["وجبة فرخة كبسة وثُمن كفتة",N]],1],
+["meals","مضغوط وكفتة","meal-madghout-kofta",[["وجبة فرخة مضغوط وثُمن كفتة",N]],1],
+["meals","مندي وطرب وملوخية","meal-mandi-tarb-molokhia",[["وجبة نصف فرخة مندي وربع طرب وملوخية",N]],1],
+["meals","صينية مندي","meal-mandi-tray",[["صينية مندي",N]],1],
+["meals","صينية ثُمن تيس","meal-eighth-goat",[["صينية ثُمن تيس لحم مندي",N]],1],
+["meals","صينية فرخة مندي","meal-chicken-mandi-tray",[["صينية فرخة مندي",N]],1],
+["meals","حمام وكفتة وطرب","meal-pigeon-kofta",[["وجبة حمام وكفتة وطرب وممبار",N]],1],
+["salads","سلطة خضراء","green-salad",[["سلطة خضراء",N]]],
+["salads","سلطة طحينة","tahini",[["سلطة طحينة",N]]],
+["salads","صوص سحاوي","sahawiq",[["صوص سحاوي",N]]],
+["salads","سلطة زبادي","yogurt-salad",[["سلطة زبادي",N]]],
+["salads","زبادي","yogurt",[["زبادي",N]]],
+["salads","سلطة تركي","turkish-salad",[["سلطة تركي",N]]],
+["salads","ليمون","lemon",[["ليمون",N]]],
+["salads","بصل","onion",[["بصل",N]]],
+["sweets","حلا الدرة","hala-durra",[["حلا الدرة",60]]],
+["sweets","جيلي أوريو","jelly-oreo",[["جيلي أوريو",65]]],
+["sweets","جيلي لوتس","jelly-lotus",[["جيلي لوتس",65]]],
+["sweets","كنافة قشطة","kunafa-qashta",[["كنافة قشطة",85]]],
+["sweets","كنافة نوتيلا","kunafa-nutella",[["كنافة نوتيلا",85]]],
+["sweets","قشطوطة","qashtuta",[["قشطة",100],["نوتيلا",100]]],
+["sweets","رز بلبن سادة","roz-plain",[["رز بلبن سادة",40]]],
+["sweets","رز بلبن لوتس وأوريو","roz-lotus",[["لوتس",50],["أوريو",50]]],
+["drinks","مياه","water",[["مياه",10]]],
+["drinks","كانز","soda-can",[["كانز",15]]],
+["drinks","لبن رايب","rayeb",[["لبن رايب",25]]],
+["drinks","حمضيات","citrus",[["حمضيات",N]]],
+["drinks","شاي","tea",[["شاي",N]]],
+["drinks","شاي كرك","karak",[["شاي كرك",N]]],
+["drinks","قهوة عربي","arabic-coffee",[["دلة قهوة عربي مع تمر",300]]],
 ];
+const D=[];
+CATS.forEach((c,ci)=>{
+  const items=RAW.filter(r=>r[0]===c.id);
+  const gap=Math.min(215,1460/Math.max(1,items.length-1||1));
+  const x0=840-gap*(items.length-1)/2;
+  items.forEach((r,j)=>{
+    const big=["chicken","meat","grills","trays","slaughter","meals"].includes(c.id);
+    D.push({n:r[1],c:r[0],img:r[2],v:r[3],hot:r[4]||0,x:Math.round(x0+gap*j),y:c.y,
+      r:c.id==="trays"||c.id==="slaughter"?72:big?66:52,tray:c.id==="trays"?1:0});
+  });
+});
 const world=$("#world"), dishBox=$("#dishes");
+CATS.forEach((c,i)=>{
+  const b=document.createElement("div");
+  b.className="band "+(i===0||i===CATS.length-1?"band-wide":"band-thin");
+  b.style.top=(i===0?0:c.y+104)+"px";
+  if(i===CATS.length-1) b.style.top="2372px";
+  $("#bands").appendChild(b);
+});
 D.forEach((d,i)=>{
   d.i=i;
   const el=document.createElement("div");
   el.className="dish "+(d.tray?"tray":d.r>90?"big":"small")+(d.hot?" hot":"");
-  el.style.left=d.x+"px"; el.style.top=d.y+"px"; el.style.width=(d.r*2+70)+"px";
+  el.style.left=d.x+"px"; el.style.top=d.y+"px"; el.style.width=(d.r*2+56)+"px";
   const p0=d.v[0][1];
   el.innerHTML=`<div class="ph" style="width:${d.r*2}px;height:${d.r*2}px">
-      <img src="assets/img/sm/${d.img}.webp" alt="${d.n}" ${i>14?'loading="lazy"':''}></div>
+      <img src="assets/img/sm/${d.img}.webp" alt="${d.n}" ${i>11?'loading="lazy" decoding="async"':'fetchpriority="high"'}></div>
     <div class="lb">${d.n} <b>${p0?fmt(p0):"بالاتصال"}</b></div>`;
   el.addEventListener("click",()=>{ if(moved>8) return; pick(i); });
   dishBox.appendChild(el); d.el=el;
@@ -330,11 +396,11 @@ let mode="open", cur=-1, cat=-1, stiff=14;
 const cam={x:340,y:820,s:.9,p:1.05,w:-.5,ox:0,oy:0};
 const tgt={...cam}, vel={x:0,y:0,s:0,p:0,w:0,ox:0,oy:0};
 const mob=()=>innerWidth<760;
-function fullScale(){ return Math.min(hero.clientWidth/1740, hero.clientHeight/1130); }
+function fullScale(){ return Math.min(hero.clientWidth/1740, hero.clientHeight/2520); }
 function aim(){
-  if(mode==="full"){ Object.assign(tgt,{x:840,y:525,s:mob()?hero.clientHeight/1420:fullScale(),p:mob()?.16:.10,w:0,ox:0,oy:mob()?-hero.clientHeight*.03:0}); }
+  if(mode==="full"){ Object.assign(tgt,{x:840,y:1210,s:fullScale(),p:mob()?.16:.10,w:0,ox:0,oy:mob()?-hero.clientHeight*.03:0}); }
   else if(mode==="cat"){ const c=CATS[cat];
-    Object.assign(tgt,{x:c.x||840,y:c.y,s:Math.min(hero.clientWidth/1560,hero.clientHeight/720)*c.s*(mob()?1.55:1),
+    Object.assign(tgt,{x:c.x||840,y:c.y,s:Math.min(hero.clientWidth/1500,hero.clientHeight/560)*(mob()?2.6:1),
       p:.32,w:0,ox:0,oy:mob()?-hero.clientHeight*.04:0}); }
   else if(mode==="one"){ const d=D[cur];
     if(mob()) Object.assign(tgt,{x:d.x,y:d.y,s:hero.clientWidth/470,p:.55,w:0,ox:0,oy:-hero.clientHeight*.24});
@@ -343,7 +409,7 @@ function aim(){
 }
 let last=performance.now();
 function step(now){
-  const dt=Math.min(.05,(now-last)/1000); last=now;
+  const dt=Math.min(.1,(now-last)/1000); last=now;
   const cc=2*Math.sqrt(stiff);
   for(const k in cam){ vel[k]+=(stiff*(tgt[k]-cam[k])-cc*vel[k])*dt; cam[k]+=vel[k]*dt; }
   world.style.transform=
@@ -377,8 +443,8 @@ function hop(d,big){
 }
 const roll=$("#roll");
 function playIntro(){
-  mode="open"; cur=-1; cat=-1; stiff=14; paint();
-  Object.assign(cam,{x:340,y:820,s:fullScale()*1.55,p:1.05,w:-.5,ox:0,oy:0});
+  mode="open"; cur=-1; cat=-1; stiff=30; paint();
+  Object.assign(cam,{x:520,y:1450,s:fullScale()*1.45,p:.8,w:-.3,ox:0,oy:0});
   Object.assign(tgt,cam);
   Object.keys(vel).forEach(k=>vel[k]=0);
   roll.classList.remove("gone"); roll.style.display="block";
@@ -397,9 +463,9 @@ function playIntro(){
           {transform:"translate(-50%,-50%) translateY(0) scale(1)",opacity:1}
         ],{duration:640,easing:"cubic-bezier(.3,.6,.4,1)"});
         setTimeout(()=>rice(d,10),430);
-      },420+j*95);
+      },420+j*30);
     });
-    setTimeout(()=>{ roll.style.display="none"; stiff=34; },3800);
+    setTimeout(()=>{ roll.style.display="none"; stiff=60; if(mode==="full"){Object.assign(cam,tgt);Object.keys(vel).forEach(k=>vel[k]=0);} },3400);
   }));
 }
 $("#logo").addEventListener("click",playIntro);
@@ -415,15 +481,17 @@ function paint(){
   });
   $("#detail").classList.toggle("show", mode==="one");
 }
-function full(){ mode="full"; cur=-1; cat=-1; stiff=34; aim(); paint(); }
+function full(){ mode="full"; cur=-1; cat=-1; stiff=60; aim(); paint(); }
 $("#fullBtn").addEventListener("click",full);
 function category(i){
-  mode="cat"; cat=i; cur=-1; stiff=40; aim(); paint();
+  mode="cat"; cat=i; cur=-1; stiff=72; aim(); paint();
   D.filter(d=>d.c===CATS[i].id).forEach((d,j)=>setTimeout(()=>hop(d,false),j*55));
 }
 let vi=0, price=0, priceAnim=null;
 function pick(i){
-  cur=i; vi=0; mode="one"; stiff=58;
+  if(cur>=0 && cur!==i){ const pi=D[cur].el.querySelector("img"); pi.src=`assets/img/sm/${D[cur].img}.webp`; }
+  cur=i; vi=0; mode="one"; stiff=92;
+  const im=D[i].el.querySelector("img"); im.src=`assets/img/lg/${D[i].img}.webp`;
   cat=CATS.findIndex(c=>c.id===D[i].c);
   aim(); paint(); detail(true);
 }
@@ -471,7 +539,7 @@ stage.addEventListener("pointermove",e=>{
   moved=Math.max(moved,Math.hypot(dx,dy));
   if((mode==="full"||mode==="cat") && moved>8){
     tgt.x=Math.max(180,Math.min(1500,tgt.x-dx/cam.s*.6));
-    tgt.y=Math.max(120,Math.min(950,tgt.y-dy/cam.s*.6));
+    tgt.y=Math.max(150,Math.min(2280,tgt.y-dy/cam.s*.6));
     drag.x=e.clientX; drag.y=e.clientY;
   }
 });
