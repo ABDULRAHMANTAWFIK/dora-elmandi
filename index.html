@@ -72,18 +72,12 @@ img{display:block}
   opacity:0;animation:steam 3.4s ease-in-out infinite;pointer-events:none}
 @keyframes steam{0%,100%{opacity:0;transform:translateY(8px) scaleX(1)}45%{opacity:.75}70%{opacity:.25;transform:translateY(-16px) scaleX(1.25)}}
 .grain{position:absolute;width:9px;height:3px;border-radius:2px;pointer-events:none;z-index:5}
-.roll{position:absolute;z-index:8;pointer-events:none;
-  width:150vmax;height:52vmin;left:-25vmax;top:16%;
-  transform:rotate(-24deg);transform-origin:50% 50%;
-  background:linear-gradient(180deg,#20090b 0%,var(--carpet-lo) 14%,var(--carpet-hi) 38%,var(--carpet) 55%,#2b0d0f 86%,#12040a 100%);
-  border-radius:50% / 12%;
-  box-shadow:0 70px 90px rgba(0,0,0,.7)}
-.roll::before,.roll::after{content:"";position:absolute;top:0;bottom:0;width:110px;
-  background:repeating-linear-gradient(0deg,#1c0a0c 0 26px,var(--gold) 26px 30px,#1c0a0c 30px 56px,var(--cream) 56px 60px);
-  opacity:.9}
-.roll::before{right:12%}.roll::after{right:38%;width:44px;opacity:.75}
-.roll.gone{transition:transform 1.5s cubic-bezier(.55,.06,.35,1) .18s,opacity .5s ease 1.35s;
-  transform:rotate(-24deg) translate(115vmax,-46vmin);opacity:0}
+/* فرشة السفرة: قماش بيتفرش (محاكاة قماش خفيفة فوق السفرة) */
+#clothCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:11;pointer-events:none;display:none}
+#clothCanvas.show{display:block}
+.skip-hint{position:absolute;z-index:29;top:76px;left:50%;transform:translateX(-50%);background:rgba(20,6,10,.62);border:1px solid rgba(221,184,101,.35);color:var(--gold-hi);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.skip-hint.show{opacity:1}
+@media (max-width:760px){.skip-hint{top:64px;font-size:12px}}
 .logo{position:absolute;top:20px;right:36px;z-index:20;font-family:Rakkas,serif;
   font-size:clamp(30px,4.6vh,46px);line-height:1;color:var(--gold);cursor:pointer;
   text-shadow:0 3px 14px rgba(0,0,0,.75);user-select:none}
@@ -191,7 +185,7 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none}
       <div id="bands"></div>
       <div id="dishes"></div>
     </div>
-    <div class="roll" id="roll"></div>
+    <canvas id="clothCanvas" aria-hidden="true"></canvas>
   </div>
 
   <div class="logo" id="logo" title="إعادة فرشة السفرة">درة المندي</div>
@@ -208,6 +202,7 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none}
   </div>
 
   <nav class="chips" id="chips"></nav>
+  <div class="skip-hint" id="skipHint">دوس في أي مكان للتخطي</div>
 </section>
 
 <div class="scrim" id="scrim"></div>
@@ -486,35 +481,292 @@ function hop(d,big,grains=true){
   ],{duration:big?620:460,easing:"ease-out"});
   if(grains) rice(d,big?18:10);
 }
-const roll=$("#roll");
-function playIntro(){
-  mode="open"; cur=-1; cat=-1; stiff=48; paint();
-  Object.assign(cam,{x:1100,y:1250,s:(mob()?hero.clientWidth/980:fullScale())*1.5,p:.8,w:-.3,ox:0,oy:0});
-  Object.assign(tgt,cam);
-  Object.keys(vel).forEach(k=>vel[k]=0);
-  roll.classList.remove("gone"); roll.style.display="block";
-  D.forEach(d=>{ d.el.style.opacity="0"; });
-  /* failsafe: dishes must never stay hidden if rAF/timers stall on a slow device */
-  setTimeout(()=>{ D.forEach(d=>{ if(d.el.style.opacity==="0") d.el.style.opacity=""; }); },2400);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    roll.classList.add("gone");
-    mode="open"; aim(); paint();
-    const order=[...D].sort((a,b)=>b.r-a.r);
-    order.forEach((d,j)=>{
-      setTimeout(()=>{
-        d.el.style.opacity="";
-        d.el.animate([
-          {transform:"translate(-50%,-50%) translateY(-340px) scale(.72)",opacity:0},
-          {transform:"translate(-50%,-50%) translateY(14px) scale(1.02)",opacity:1,offset:.72},
-          {transform:"translate(-50%,-50%) translateY(-9px) scale(1)",offset:.87},
-          {transform:"translate(-50%,-50%) translateY(0) scale(1)",opacity:1}
-        ],{duration:640,easing:"cubic-bezier(.3,.6,.4,1)"});
-        if(j<14) setTimeout(()=>rice(d,8),430);
-      },300+j*13);
-    });
-    setTimeout(()=>{ roll.style.display="none"; D.forEach(d=>d.el.style.opacity=""); stiff=60; wake(); if(mode==="open"||mode==="full"){Object.assign(cam,tgt);Object.keys(vel).forEach(k=>vel[k]=0);} },2600);
-  }));
+/* ===== فرشة السفرة: قماش بيتفرش =====
+   القماش يبدأ مكرمش وممسوك من فوق، يترمي فيتموّج ويخفق بحوافه،
+   ثم ينزل ويتسطح فوق السفرة والأطباق تظهر والهيرو أولًا.
+   أي لمسة أثناء الفرشة تتخطاها فورًا من غير ما تفتح طبق. */
+let clothRaf=0;
+let introActive=false, introGen=0, introTimers=[], skipNextClick=false, skipClickUntil=0;
+const reducedMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function introLater(fn,ms,gen){ const id=setTimeout(()=>{ if(gen===introGen) fn(); },ms); introTimers.push(id); return id; }
+function hideIntroFx(){
+  $("#skipHint").classList.remove("show");
+  const cc=$("#clothCanvas"); cc.classList.remove("show"); cc.style.opacity="";
+  if(clothRaf) cancelAnimationFrame(clothRaf); clothRaf=0;
 }
+function settleIntro(gen){
+  if(gen!==undefined && gen!==introGen) return;
+  introGen++; introTimers.forEach(clearTimeout); introTimers=[];
+  introActive=false;
+  D.forEach(d=>{ d.el.style.opacity=""; d.el.getAnimations().forEach(a=>a.cancel()); });
+  hideIntroFx();
+  mode="open"; cur=-1; cat=-1; stiff=60; aim(); paint();
+  Object.assign(cam,tgt); Object.keys(vel).forEach(k=>vel[k]=0); wake();
+}
+function revealDish(d,delay,gen){
+  introLater(()=>{
+    d.el.style.opacity="";
+    d.el.animate([
+      {transform:"translate(-50%,-50%) translateY(34px) scale(.52)",opacity:0},
+      {transform:"translate(-50%,-50%) translateY(-10px) scale(1.045)",opacity:1,offset:.72},
+      {transform:"translate(-50%,-50%) translateY(0) scale(1)",opacity:1}
+    ],{duration:560,easing:"cubic-bezier(.3,.65,.35,1)",fill:"both"});
+    if(d.hero) setTimeout(()=>rice(d,16),360);
+  },delay,gen);
+}
+/* ===== 4) قماش بيتفرش: محاكاة قماش WebGL خفيفة =====
+   شبكة واحدة 110×70، القماش يبدأ مكرمش وممسوك من فوق، يترمي
+   فيتموّج ويخفق بحوافه، ثم ينزل ويتسطح فوق السفرة. */
+let clothGL=null;
+function initCloth(){
+  if(clothGL) return clothGL;
+  const cv=$("#clothCanvas");
+  const gl=cv.getContext("webgl",{alpha:true,antialias:true,depth:false,stencil:false});
+  if(!gl) return null;
+  const vs=`
+    precision mediump float;
+    attribute vec2 aUv;
+    uniform float uT; uniform float uPass; uniform float uAspect;
+    varying vec2 vUv; varying float vShade; varying float vZ;
+    float ss(float a,float b,float x){ float k=clamp((x-a)/(b-a),0.,1.); return k*k*(3.-2.*k); }
+    void main(){
+      vUv=aUv;
+      float u=aUv.x, v=aUv.y, t=uT;
+      float expand=ss(.10,.68,t);
+      expand=1.-pow(1.-expand,2.2);
+      float settle=ss(.62,.95,t);
+      float air=sin(3.14159*clamp((t-.05)/.82,0.,1.));
+      air*=air;
+      /* --- الشكل المكرمش الممسوك من فوق --- */
+      vec2 c=vec2(.16,.66);
+      vec2 l=aUv-.5;
+      vec2 bunched;
+      bunched.x=c.x+l.x*.62+sin(v*18.+u*7.)*.030*(1.-abs(l.x));
+      bunched.y=c.y+l.y*.40+sin(u*16.+v*9.)*.045-pow(abs(l.x)*2.,2.)*.17;
+      bunched.x=mix(bunched.x,c.x+.03,ss(.55,1.,v)*.55);
+      bunched.y+=ss(.8,1.,v)*.10;
+      float bunchZ=sin(u*20.+v*12.)*.10+cos(v*22.-u*6.)*.08;
+      /* --- القماش طاير ومتموّج --- */
+      vec2 flatP=vec2((u*2.-1.)*1.04,(v*2.-1.)*1.04);
+      float dome=sin(3.14159*u)*sin(3.14159*v);
+      float amp=(.17*air+.035)*(1.-settle*.82);
+      float z=dome*.34*air
+        +amp*sin(u*19.-t*23.+sin(v*7.)*1.8)*sin(3.14159*v)
+        +amp*.75*sin(v*16.+t*19.+u*5.)*sin(3.14159*u)
+        +.075*air*sin((u+v)*17.-t*15.);
+      vec2 airP=flatP*(.84+z*.30);
+      airP.y+=air*.13*sin(3.14159*u)-air*.10*pow(abs(u-.5)*2.,2.);
+      airP.x+=air*.05*sin(v*6.+t*7.);
+      float edge=pow(abs(u-.5)*2.,6.)+pow(abs(v-.5)*2.,6.);
+      airP.x+=sin(v*36.-t*31.)*.020*edge*air;
+      airP.y+=cos(u*32.+t*28.)*.023*edge*air;
+      /* --- الدمج: مكرمش -> طاير -> مفروش --- */
+      vec2 p=mix(bunched,airP,expand);
+      float zz=mix(bunchZ,z,expand);
+      p=mix(p,flatP,settle);
+      zz*=1.-settle;
+      p.x*=mix(clamp(1.3/uAspect,1.,2.4),1.,settle);
+      float ang=(1.-expand)*-.16+air*.03*sin(t*9.);
+      float ca=cos(ang),sa=sin(ang);
+      p=mat2(ca,-sa,sa,ca)*p;
+      vZ=zz;
+      vShade=clamp(.72+zz*1.15+air*.18*dome,0.,1.35);
+      if(uPass>.5){ p+=vec2(.035,-.075-.05*air); }
+      gl_Position=vec4(p,0.,1.);
+    }`;
+  const fs=`
+    precision mediump float;
+    uniform float uAlpha; uniform float uPass; uniform float uAspect;
+    varying vec2 vUv; varying float vShade; varying float vZ;
+    void main(){
+      if(uPass>.5){ gl_FragColor=vec4(0.,0.,0.,.34*uAlpha); return; }
+      vec2 uv=vUv;
+      vec3 lo=vec3(.224,.078,.082);
+      vec3 mid=vec3(.322,.102,.118);
+      vec3 hi=vec3(.431,.141,.157);
+      vec3 gold=vec3(.867,.722,.396);
+      vec3 cream=vec3(1.,.933,.714);
+      float r=length((uv-.5)*vec2(1.15,1.35));
+      vec3 col=mix(hi,mid,smoothstep(.05,.55,r));
+      col=mix(col,lo,smoothstep(.5,.95,r));
+      /* نسيج قماش ونقط ذهبية خفيفة */
+      col*= .97+.03*sin(uv.x*900.)*sin(uv.y*900.);
+      vec2 g=fract(uv*vec2(46.,30.))-.5;
+      col+=gold*(1.-smoothstep(.02,.09,length(g)))*.16;
+      /* شريط سدو على الحواف */
+      float ed=min(min(uv.x,1.-uv.x)*uAspect,min(uv.y,1.-uv.y));
+      float band=1.-smoothstep(.020,.026,ed);
+      float dia=step(.62,fract((uv.x+uv.y)*96.))*step(.62,fract((uv.x-uv.y)*96.));
+      vec3 sadu=mix(vec3(.13,.05,.06),gold*.82,dia*.8);
+      sadu=mix(sadu,cream,step(.95,fract((uv.x+uv.y)*160.))*.35);
+      col=mix(col,sadu,band*.95);
+      float pin=1.-smoothstep(.0012,.0032,abs(ed-.034));
+      col=mix(col,gold,pin*.9);
+      float pin2=1.-smoothstep(.001,.0026,abs(ed-.044));
+      col=mix(col,cream,pin2*.55);
+      /* إضاءة الطيّات */
+      col*=vShade*(.92+.08*sin((uv.x*14.-uv.y*6.)*6.2831+vZ*4.));
+      col+=cream*pow(clamp(vZ,0.,1.),2.)*.10;
+      gl_FragColor=vec4(col,uAlpha);
+    }`;
+  function sh(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){ console.warn(gl.getShaderInfoLog(s)); return null; } return s; }
+  const prog=gl.createProgram();
+  const vsh=sh(gl.VERTEX_SHADER,vs), fsh=sh(gl.FRAGMENT_SHADER,fs);
+  if(!vsh||!fsh) return null;
+  gl.attachShader(prog,vsh); gl.attachShader(prog,fsh); gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ console.warn("cloth link",gl.getProgramInfoLog(prog)); return null; }
+  const NX=110,NY=70,verts=[],idx=[];
+  for(let j=0;j<=NY;j++) for(let i=0;i<=NX;i++) verts.push(i/NX,j/NY);
+  for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){
+    const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1; idx.push(a,c,b,b,c,d);
+  }
+  const vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+  const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+  clothGL={cv,gl,prog,count:idx.length,
+    aUv:gl.getAttribLocation(prog,"aUv"),
+    uT:gl.getUniformLocation(prog,"uT"),uPass:gl.getUniformLocation(prog,"uPass"),
+    uAlpha:gl.getUniformLocation(prog,"uAlpha"),uAspect:gl.getUniformLocation(prog,"uAspect")};
+  return clothGL;
+}
+function clothPos(u,v,t){
+  const ss=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k);};
+  let expand=ss(.10,.68,t); expand=1-Math.pow(1-expand,2.2);
+  const settle=ss(.62,.95,t);
+  let air=Math.sin(Math.PI*Math.min(1,Math.max(0,(t-.05)/.82))); air*=air;
+  const l=[u-.5,v-.5];
+  let bx=.16+l[0]*.62+Math.sin(v*18+u*7)*.030*(1-Math.abs(l[0]));
+  let by=.66+l[1]*.40+Math.sin(u*16+v*9)*.045-Math.pow(Math.abs(l[0])*2,2)*.17;
+  bx=bx+(.19-bx)*ss(.55,1,v)*.55; by+=ss(.8,1,v)*.10;
+  const bunchZ=Math.sin(u*20+v*12)*.10+Math.cos(v*22-u*6)*.08;
+  const flat=[(u*2-1)*1.04,(v*2-1)*1.04];
+  const dome=Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+  const amp=(.17*air+.035)*(1-settle*.82);
+  const z=dome*.34*air+amp*Math.sin(u*19-t*23+Math.sin(v*7)*1.8)*Math.sin(Math.PI*v)
+    +amp*.75*Math.sin(v*16+t*19+u*5)*Math.sin(Math.PI*u)+.075*air*Math.sin((u+v)*17-t*15);
+  let ax=flat[0]*(.84+z*.30), ay=flat[1]*(.84+z*.30);
+  ay+=air*.13*Math.sin(Math.PI*u)-air*.10*Math.pow(Math.abs(u-.5)*2,2);
+  ax+=air*.05*Math.sin(v*6+t*7);
+  const edge=Math.pow(Math.abs(u-.5)*2,6)+Math.pow(Math.abs(v-.5)*2,6);
+  ax+=Math.sin(v*36-t*31)*.020*edge*air;
+  ay+=Math.cos(u*32+t*28)*.023*edge*air;
+  let x=bx+(ax-bx)*expand, y=by+(ay-by)*expand;
+  let zz=bunchZ+(z-bunchZ)*expand;
+  x+=(flat[0]-x)*settle; y+=(flat[1]-y)*settle; zz*=1-settle;
+  x*= (Math.min(2.4,Math.max(1,1.3/(hero.clientWidth/Math.max(1,hero.clientHeight))))*(1-settle)+settle);
+  const ang=(1-expand)*-.16+air*.03*Math.sin(t*9),ca=Math.cos(ang),sa=Math.sin(ang);
+  return [ca*x-sa*y,sa*x+ca*y,zz,Math.min(1.35,Math.max(0,.72+zz*1.15+air*.18*dome))];
+}
+function runCloth2D(gen){
+  const cv=$("#clothCanvas"),ctx=cv.getContext("2d");
+  if(!ctx){ settleIntro(gen); return; }
+  const dpr=Math.min(devicePixelRatio||1,mob()?1.3:1.6);
+  cv.width=Math.round(hero.clientWidth*dpr); cv.height=Math.round(hero.clientHeight*dpr);
+  cv.classList.add("show"); cv.style.opacity="1";
+  const NX=72,NY=46,DUR=2350,t0=performance.now();
+  const frame=now=>{
+    if(gen!==introGen) return;
+    const t=Math.min(1,(now-t0)/DUR);
+    const fade=t<.80?1:Math.max(0,1-(t-.80)/.18);
+    const W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    const pts=[];
+    for(let j=0;j<=NY;j++){ pts.push([]); for(let i=0;i<=NX;i++){
+      const p=clothPos(i/NX,j/NY,t);
+      pts[j].push([(p[0]*.5+.5)*W,(.5-p[1]*.5)*H,p[2],p[3]]);
+    }}
+    /* ظل القماش على السفرة */
+    ctx.save(); ctx.globalAlpha=.30*fade; ctx.fillStyle="#000";
+    ctx.beginPath();
+    pts[0].forEach((p,i)=>i?ctx.lineTo(p[0]+14*dpr,p[1]+26*dpr):ctx.moveTo(p[0]+14*dpr,p[1]+26*dpr));
+    for(let j=1;j<=NY;j++) ctx.lineTo(pts[j][NX][0]+14*dpr,pts[j][NX][1]+26*dpr);
+    for(let i=NX-1;i>=0;i--) ctx.lineTo(pts[NY][i][0]+14*dpr,pts[NY][i][1]+26*dpr);
+    for(let j=NY-1;j>0;j--) ctx.lineTo(pts[j][0][0]+14*dpr,pts[j][0][1]+26*dpr);
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){
+      const a=pts[j][i],b=pts[j][i+1],c=pts[j+1][i+1],d=pts[j+1][i];
+      const u=(i+.5)/NX,v=(j+.5)/NY,sh=((a[3]+b[3]+c[3]+d[3])/4)*(.92+.08*Math.sin((u*14-v*6)*6.2831));
+      const r=Math.hypot((u-.5)*1.15,(v-.5)*1.35);
+      let R=110-52*Math.min(1,r),G=36-18*Math.min(1,r),B=40-20*Math.min(1,r);
+      const ed=Math.min(Math.min(u,1-u)*(W/H),Math.min(v,1-v));
+      if(ed<.024){ const dia=((i*2+j)%4===0); R=dia?168:33;G=dia?132:13;B=dia?70:15; }
+      
+      ctx.globalAlpha=fade;
+      ctx.fillStyle=`rgb(${Math.min(255,R*sh)|0},${Math.min(255,G*sh)|0},${Math.min(255,B*sh)|0})`;
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.lineTo(c[0],c[1]); ctx.lineTo(d[0],d[1]);
+      ctx.closePath(); ctx.fill(); ctx.strokeStyle=ctx.fillStyle; ctx.lineWidth=1; ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    if(t<1) clothRaf=requestAnimationFrame(frame);
+    else if(t>=1){ clothRaf=0; cv.classList.remove("show"); }
+  };
+  clothRaf=requestAnimationFrame(frame);
+}
+function runCloth(gen){
+  const C=initCloth(); if(!C){ runCloth2D(gen); return; }
+  const {cv,gl,prog}=C;
+  const dpr=Math.min(devicePixelRatio||1,mob()?1.3:1.6);
+  cv.width=Math.round(hero.clientWidth*dpr); cv.height=Math.round(hero.clientHeight*dpr);
+  cv.classList.add("show"); cv.style.opacity="1";
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.useProgram(prog);
+  gl.enableVertexAttribArray(C.aUv);
+  gl.vertexAttribPointer(C.aUv,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.uniform1f(C.uAspect,hero.clientWidth/Math.max(1,hero.clientHeight));
+  const DUR=2350,t0=performance.now();
+  const frame=now=>{
+    if(gen!==introGen) return;
+    const t=Math.min(1,(now-t0)/DUR);
+    const fade=t<.80?1:Math.max(0,1-(t-.80)/.18);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(C.uT,t); gl.uniform1f(C.uAlpha,fade);
+    gl.uniform1f(C.uPass,1); gl.drawElements(gl.TRIANGLES,C.count,gl.UNSIGNED_SHORT,0);
+    gl.uniform1f(C.uPass,0); gl.drawElements(gl.TRIANGLES,C.count,gl.UNSIGNED_SHORT,0);
+    if(t<1) clothRaf=requestAnimationFrame(frame);
+    else if(t>=1){ clothRaf=0; cv.classList.remove("show"); }
+  };
+  clothRaf=requestAnimationFrame(frame);
+}
+function playIntro(){
+  introGen++; const gen=introGen;
+  introTimers.forEach(clearTimeout); introTimers=[];
+  mode="open"; cur=-1; cat=-1; paint(); hideIntroFx();
+  D.forEach(d=>{ d.el.style.opacity="0"; d.el.getAnimations().forEach(a=>a.cancel()); });
+  if(reducedMotion()){ settleIntro(gen); return; }
+  introActive=true;
+  $("#skipHint").classList.add("show");
+  /* failsafe: dishes must never stay hidden if timers stall on a slow device */
+  introLater(()=>settleIntro(gen),2750,gen);
+  stiff=46;
+  Object.assign(cam,{x:HERO.x,y:HERO.y,s:(mob()?hero.clientWidth/1000:fullScale())*1.18,p:.30,w:0,ox:0,oy:mob()?-hero.clientHeight*.02:0});
+  Object.assign(tgt,cam); Object.keys(vel).forEach(k=>vel[k]=0); wake();
+  aim();
+  runCloth(gen);
+  const heroDish=D.find(d=>d.hero);
+  revealDish(heroDish,1450,gen);
+  D.filter(d=>d.tray&&!d.hero)
+    .sort((a,b)=>Math.hypot(a.x-HERO.x,a.y-HERO.y)-Math.hypot(b.x-HERO.x,b.y-HERO.y))
+    .forEach((d,j)=>revealDish(d,1560+j*52,gen));
+  D.filter(d=>!d.tray)
+    .sort((a,b)=>Math.hypot(a.x-HERO.x,a.y-HERO.y)-Math.hypot(b.x-HERO.x,b.y-HERO.y))
+    .forEach((d,j)=>revealDish(d,1760+j*6,gen));
+  introLater(()=>settleIntro(gen),2420,gen);
+}
+addEventListener("pointerdown",()=>{
+  if(introActive){ settleIntro(); skipNextClick=true; skipClickUntil=Infinity; }
+},true);
+addEventListener("pointerup",()=>{
+  if(skipNextClick) skipClickUntil=performance.now()+1500;
+},true);
+addEventListener("click",e=>{
+  if(skipNextClick){
+    skipNextClick=false;
+    if(performance.now()<skipClickUntil){ e.preventDefault(); e.stopPropagation(); }
+  }
+},true);
 $("#logo").addEventListener("click",playIntro);
 function paint(){
   $("#fullBtn").style.display = (mode==="full"||(mode==="open"&&!mob())) ? "none" : "block";
