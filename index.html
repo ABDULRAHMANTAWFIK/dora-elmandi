@@ -757,9 +757,10 @@ function playIntro(){
 }
 addEventListener("pointerdown",()=>{
   if(introActive){ settleIntro(); skipNextClick=true; skipClickUntil=Infinity; }
+  else skipNextClick=false;
 },true);
 addEventListener("pointerup",()=>{
-  if(skipNextClick) skipClickUntil=performance.now()+1500;
+  if(skipNextClick) skipClickUntil=performance.now()+10000;
 },true);
 addEventListener("click",e=>{
   if(skipNextClick){
