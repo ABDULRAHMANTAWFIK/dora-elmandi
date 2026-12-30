@@ -166,6 +166,8 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none}
   .chips button{padding:10px 13px;font-size:14px}
   .detail{top:auto;left:0;right:0;width:auto;height:47svh;padding:12px 20px 74px;
     background:linear-gradient(to top,rgba(16,4,7,.96) 42%,rgba(16,4,7,.78) 72%,transparent 100%)}
+  .dish.tray .lb{font-size:37px}.dish.tray .lb b{font-size:31px}
+  .dish.hero-tray .lb{font-size:52px}.dish.hero-tray .lb b{font-size:38px}
   .detail h2{font-size:52px!important}
   .detail .price{font-size:56px}
   .vars button{font-size:17px}
@@ -423,10 +425,36 @@ const cam={x:340,y:820,s:.9,p:1.05,w:-.5,ox:0,oy:0};
 const tgt={...cam}, vel={x:0,y:0,s:0,p:0,w:0,ox:0,oy:0};
 const mob=()=>innerWidth<760;
 function fullScale(){ return Math.min(hero.clientWidth/3300, hero.clientHeight/2000); }
+/* زوم الموبايل الافتتاحي: حلقة الصواني كلها (بالليبلات) جوه الشاشة من غير قص.
+   العرض المرئي للحلقة ~1310 وحدة عالم، وبهامش 14px من كل جانب. */
+function ringScale(){ return (hero.clientWidth-28)/1310; }
+/* على الموبايل العرض الافتتاحي يؤطّر حلقة الصواني كاملة؛ أي صنف تاني
+   ظاهر كله يفضل، والمقصوص على الحواف يختفي لحد ما يدخل كله بالسحب. */
+function syncDishVisibility(){
+  if(mob()&&(mode==="open"||mode==="cat")) return; /* القص بيتولاه cullPartial */
+  D.forEach(d=>{ d.el.style.visibility="";
+    if(!d.tray&&!introActive){ d.el.style.opacity=""; d.el.style.pointerEvents=""; } });
+}
+/* أي صنف مقصوص على حافة الشاشة في العرض الافتتاحي أو الأقسام يختفي
+   لحد ما يدخل كله، فما يبانش منه حتة. */
+function cullPartial(){
+  if(!mob()||(mode!=="open"&&mode!=="cat")) return;
+  const W=hero.clientWidth,H=hero.clientHeight;
+  const reads=D.filter(d=>mode==="open"||d.c!==CATS[cat].id).map(d=>{
+    const a=d.el.querySelector(".ph").getBoundingClientRect();
+    const b=d.el.querySelector(".lb").getBoundingClientRect();
+    return {d,l:Math.min(a.left,b.left),r:Math.max(a.right,b.right),
+            t:Math.min(a.top,b.top),bt:Math.max(a.bottom,b.bottom)};
+  });
+  reads.forEach(({d,l,r,t,bt})=>{
+    const partial=r>0&&l<W&&bt>0&&t<H&&(l<0||r>W||t<0||bt>H);
+    d.el.style.visibility=partial?"hidden":"";
+  });
+}
 function aim(){ wake();
   if(mode==="full"){ Object.assign(tgt,{x:1600,y:950,s:fullScale(),p:mob()?.10:.07,w:0,ox:0,oy:0}); }
   else if(mode==="open"){
-    if(mob()) Object.assign(tgt,{x:HERO.x,y:HERO.y-70,s:hero.clientWidth/1000,p:.30,w:0,ox:0,oy:-hero.clientHeight*.02});
+    if(mob()) Object.assign(tgt,{x:HERO.x,y:HERO.y-70,s:ringScale(),p:.30,w:0,ox:0,oy:-hero.clientHeight*.045});
     else Object.assign(tgt,{x:1600,y:950,s:fullScale(),p:.07,w:0,ox:0,oy:0});
   }
   else if(mode==="cat"){ const c=CATS[cat];
@@ -435,8 +463,9 @@ function aim(){ wake();
     const bw=Math.max(...xs)-Math.min(...xs)+420, bh=Math.max(...ys)-Math.min(...ys)+420;
     let s2=Math.min(hero.clientWidth/bw,hero.clientHeight/bh);
     if(mob()) s2=Math.max(s2,hero.clientWidth/900);
-    if(c.id==="trays") s2=mob()?hero.clientWidth/1050:Math.min(hero.clientWidth/1500,hero.clientHeight/1400);
-    Object.assign(tgt,{x:c.x,y:c.y,s:s2,p:.30,w:0,ox:0,oy:mob()?-hero.clientHeight*.03:0}); }
+    if(c.id==="trays"&&mob()){ Object.assign(tgt,{x:HERO.x,y:HERO.y-70,s:ringScale(),p:.30,w:0,ox:0,oy:-hero.clientHeight*.045}); }
+    else { if(c.id==="trays") s2=Math.min(hero.clientWidth/1500,hero.clientHeight/1400);
+      Object.assign(tgt,{x:c.x,y:c.y,s:s2,p:.30,w:0,ox:0,oy:mob()?-hero.clientHeight*.03:0}); } }
   else if(mode==="one"){ const d=D[cur];
     if(mob()) Object.assign(tgt,{x:d.x,y:d.y,s:hero.clientWidth/520,p:.5,w:0,ox:0,oy:-hero.clientHeight*.24});
     else Object.assign(tgt,{x:d.x,y:d.y,s:hero.clientHeight/700,p:.55,w:0,ox:-hero.clientWidth*.205,oy:-hero.clientHeight*.02});
@@ -455,10 +484,11 @@ function step(now){
   world.style.transform=
     `translate3d(${hero.clientWidth/2+cam.ox}px,${hero.clientHeight/2+cam.oy}px,0)`+
     ` rotateX(${cam.p}rad) rotateZ(${cam.w}rad) scale(${cam.s}) translate(${-cam.x}px,${-cam.y}px)`;
+  cullPartial();
   if(err>=1) rafId=requestAnimationFrame(step);
 }
 wake();
-addEventListener("resize",()=>{aim();wake();});
+addEventListener("resize",()=>{aim();paint();wake();});
 function rice(d,n=14){
   for(let i=0;i<n;i++){
     const g=document.createElement("span"); g.className="grain";
@@ -500,7 +530,7 @@ function settleIntro(gen){
   introActive=false;
   D.forEach(d=>{ d.el.style.opacity=""; d.el.getAnimations().forEach(a=>a.cancel()); });
   hideIntroFx();
-  mode="open"; cur=-1; cat=-1; stiff=60; aim(); paint();
+  mode="open"; cur=-1; cat=-1; stiff=60; aim(); paint(); syncDishVisibility();
   Object.assign(cam,tgt); Object.keys(vel).forEach(k=>vel[k]=0); wake();
 }
 function revealDish(d,delay,gen){
@@ -741,7 +771,7 @@ function playIntro(){
   /* failsafe: dishes must never stay hidden if timers stall on a slow device */
   introLater(()=>settleIntro(gen),2750,gen);
   stiff=46;
-  Object.assign(cam,{x:HERO.x,y:HERO.y,s:(mob()?hero.clientWidth/1000:fullScale())*1.18,p:.30,w:0,ox:0,oy:mob()?-hero.clientHeight*.02:0});
+  Object.assign(cam,{x:HERO.x,y:HERO.y,s:(mob()?ringScale():fullScale())*1.18,p:.30,w:0,ox:0,oy:mob()?-hero.clientHeight*.045:0});
   Object.assign(tgt,cam); Object.keys(vel).forEach(k=>vel[k]=0); wake();
   aim();
   runCloth(gen);
@@ -780,6 +810,7 @@ function paint(){
     d.el.classList.toggle("dim",dim);
   });
   $("#detail").classList.toggle("show", mode==="one");
+  syncDishVisibility();
 }
 function full(){ mode="full"; cur=-1; cat=-1; stiff=60; aim(); paint(); }
 $("#fullBtn").addEventListener("click",full);
@@ -841,6 +872,7 @@ stage.addEventListener("pointermove",e=>{
     tgt.x=Math.max(240,Math.min(2960,tgt.x-dx/cam.s*.6));
     tgt.y=Math.max(180,Math.min(1720,tgt.y-dy/cam.s*.6));
     drag.x=e.clientX; drag.y=e.clientY;
+    wake();
   }
 });
 stage.addEventListener("pointerup",e=>{
